@@ -6,6 +6,7 @@ formulae for.
 ## Formulae
 
 - [`fff-mcp`](https://github.com/dmtrKovalenko/fff.nvim) — the fastest and the most accurate file search toolkit for AI agents (**deprecated:** superseded by [`dmtrKovalenko/fff/fff-mcp`](https://github.com/dmtrKovalenko/fff))
+- [`memlite-mcp`](https://github.com/Aeron/memlite-mcp): a local-only MCP server and CLI for persistent, searchable agent memory
 - [`spwd`](https://github.com/Aeron/spwd) — a command-line utility to generate unique identifiers (UUID, ULID, ObjectId)
 
 ## Usage
