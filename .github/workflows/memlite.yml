@@ -1,0 +1,35 @@
+name: MemLite formula
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - Formula/memlite-mcp.rb
+      - .github/workflows/memlite.yml
+
+permissions:
+  contents: read
+
+jobs:
+  install-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew
+        id: setup
+        uses: Homebrew/actions/setup-homebrew@main
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Install and test MemLite
+        env:
+          FORMULA: ${{ steps.setup.outputs.tap-name }}/memlite-mcp
+          # Keeping the tap at the pushed commit
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+        run: |
+          brew install --build-from-source "$FORMULA"
+          brew test "$FORMULA"
