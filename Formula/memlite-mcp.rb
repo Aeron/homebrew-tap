@@ -1,8 +1,8 @@
 class MemliteMcp < Formula
   desc "Local-only MCP server and CLI for persistent, searchable agent memory"
   homepage "https://github.com/Aeron/memlite-mcp"
-  url "https://github.com/Aeron/memlite-mcp/releases/download/1.1.0/memlite-aarch64-apple-darwin.tar.gz"
-  sha256 "16cde213d6aec811840bcc5f1112062a1a8987fbbd0c4f6be250f64f9e8181ed"
+  url "https://github.com/Aeron/memlite-mcp/releases/download/1.1.1/memlite-aarch64-apple-darwin.tar.gz"
+  sha256 "30e965508a428f28c52a58b87c1a9f612251b73ea6130605e77efa4fe237cc3a"
   license "Zlib"
 
   on_macos do
@@ -12,13 +12,13 @@ class MemliteMcp < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/Aeron/memlite-mcp/releases/download/1.1.0/memlite-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6a6f3b2326e7eb8ceb076c31e35aa0f75c39ce02fec721ed93b514f6eef0b708"
+      url "https://github.com/Aeron/memlite-mcp/releases/download/1.1.1/memlite-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "4e51eb1b128d92f8b2826d3c501435afa872018836e91dc84b62ed01cad5cbee"
     end
 
     on_intel do
-      url "https://github.com/Aeron/memlite-mcp/releases/download/1.1.0/memlite-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c6bc6ddb4e5e6bf7a7741b3b4fdff521a06cb5c81297edd08477f41e35157549"
+      url "https://github.com/Aeron/memlite-mcp/releases/download/1.1.1/memlite-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "aa699854f24519e5149acef133961770245bfe3b6894a1252f1f9fbeb3126288"
     end
 
     depends_on "patchelf" => :build
