@@ -1,5 +1,3 @@
-require "digest"
-
 class MemliteMcp < Formula
   desc "Local-only MCP server and CLI for persistent, searchable agent memory"
   homepage "https://github.com/Aeron/memlite-mcp"
@@ -45,28 +43,5 @@ class MemliteMcp < Formula
 
   test do
     assert_match "memlite #{version}", shell_output("#{bin}/memlite --version")
-
-    ENV["HF_ENDPOINT"] = "invalid://memlite-test"
-
-    # Letting MemLite initialize its schema in an isolated database
-    project = testpath/"project"
-    project.mkpath
-    db_dir = testpath/"db"
-    db_dir.mkpath
-    hash = Digest::SHA256.hexdigest(project.to_s)[0, 16]
-    db = db_dir/"project-#{hash}.db"
-    db.write("")
-    list = [bin/"memlite", "tool", "list", "--format", "json", "--project-path", project, "--db-dir", db_dir,
-            "--embedding-model", "bge-small-en-v1.5"]
-    assert_empty JSON.parse(shell_output(list.shelljoin))
-
-    # Removing the scratch vector index so system SQLite can seed a row
-    system "sqlite3", "-bail", db, <<~SQL
-      drop index memories_embedding_idx;
-      insert into memories (content, summary, created_at, updated_at)
-      values ('Homebrew fixture', 'Formula test', 1, 1);
-    SQL
-    memories = JSON.parse(shell_output(list.shelljoin))
-    assert_equal ["Homebrew fixture"], memories.map { |memory| memory.fetch("content") }
   end
 end

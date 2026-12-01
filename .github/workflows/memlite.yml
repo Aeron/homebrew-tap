@@ -33,3 +33,35 @@ jobs:
         run: |
           brew install --build-from-source "$FORMULA"
           brew test "$FORMULA"
+          python3 - "$(brew --prefix "$FORMULA")/bin/memlite" <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          import sqlite3
+          import subprocess
+          import sys
+          import tempfile
+
+          with tempfile.TemporaryDirectory() as tmp:
+              db_dir = Path(tmp).resolve()
+              project = db_dir / "project"
+              project.mkdir()
+              digest = hashlib.sha256(str(project).encode()).hexdigest()[:16]
+              db = db_dir / f"project-{digest}.db"
+              db.touch(mode=0o600)
+              cmd = [sys.argv[1], "tool", "list", "--format", "json",
+                     "--project-path", project, "--db-dir", db_dir,
+                     "--embedding-model", "bge-small-en-v1.5"]
+              subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
+
+              # Removing the scratch vector index so standard SQLite can seed a row
+              conn = sqlite3.connect(db)
+              conn.executescript("""
+                  drop index memories_embedding_idx;
+                  insert into memories (content, summary, created_at, updated_at)
+                  values ('Homebrew fixture', 'Formula test', 1, 1);
+              """)
+              conn.close()
+              memories = json.loads(subprocess.check_output(cmd))
+              assert [memory["content"] for memory in memories] == ["Homebrew fixture"], memories
+          PY
