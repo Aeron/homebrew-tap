@@ -7,7 +7,7 @@ formulae for.
 
 - [`memlite-mcp`](https://github.com/Aeron/memlite-mcp): a local-only MCP server and CLI for persistent, searchable agent memory
 - [`sklz`](https://github.com/Aeron/sklz): a command-line tool for managing agent skills
-- [`spwd`](https://github.com/Aeron/spwd) — a command-line utility to generate unique identifiers (UUID, ULID, ObjectId)
+- [`spwd`](https://github.com/Aeron/spwd): a command-line utility to generate unique identifiers (UUID, ULID, ObjectId)
 
 ## Usage
 
